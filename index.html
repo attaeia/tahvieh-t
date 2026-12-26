@@ -2217,7 +2217,7 @@ html[data-skin=glass] #qsSheet button:active,html[data-skin=glass] #qsSheet butt
 
   </div>
 
-  <footer id="credit" dir="ltr" style="text-align:center;margin-top:24px;padding:10px 0 90px;font-size:12px;color:var(--muted);opacity:.85">Designed &amp; developed by <b>Tiam Ataie</b> · v11.60.211</footer>
+  <footer id="credit" dir="ltr" style="text-align:center;margin-top:24px;padding:10px 0 90px;font-size:12px;color:var(--muted);opacity:.85">Designed &amp; developed by <b>Tiam Ataie</b> · v11.60.212</footer>
 </div>
 
 
@@ -3758,7 +3758,7 @@ var NOINS=['wjb','wbox','box4060','box4050','box4050t','box5070','flat','c16','c
 
 var CUST=[
  {id:'none',name:'مشتری عادی',pct:0,mpct:0,ins:15,all:false,hint:'درصد تخفیف را دستی وارد کنید؛ فقط روی کالاهای تخفیف‌دار اعمال می‌شود.'},
- {id:'tay',name:'طیوران ابزار',pct:18,mpct:10,ins:8,all:false,hint:'۱۸٪ روی کالاهای تخفیف‌دار، ۱۰٪ موتور اینلت و سنسور فشار، نصب ۸٪.'},
+ {id:'tay',name:'طیوران ابزار',pct:18,mpct:10,ins:8,vat:10,all:false,hint:'۱۸٪ روی کالاهای تخفیف‌دار، ۱۰٪ موتور اینلت و سنسور فشار، نصب ۸٪.'},
  {id:'shah',name:'طیوران صنعت شهریار',pct:13,mpct:10,ins:15,all:false,hint:'۱۳٪ روی کالاهای تخفیف‌دار، ۱۰٪ موتور اینلت و سنسور فشار.'},
  {id:'rsp',name:'RSP',pct:15,mpct:10,ins:15,all:false,hint:'۱۵٪ روی کالاهای تخفیف‌دار، ۱۰٪ موتور اینلت و سنسور فشار.'},
  {id:'amir',name:'امیر سلطانی',pct:10,mpct:10,ins:15,all:true,hint:'۱۰٪ روی همه‌ی اقلام. هزینه نصب و راه‌اندازی تخفیف نمی‌گیرد، مگر تیک «تخفیف» همان ردیف را بزنید. برای هر ردیف دیگری که تخفیف نمی‌گیرد، تیک را بردارید.'}
@@ -3792,7 +3792,7 @@ function newNo(){var d=new Date(),z=function(n){return String(n).padStart(2,'0')
 var DEFNOTES='*تمامی مبالغ درج شده در پیش‌فاکتور به ريال می‌باشند.\n*تمامی محصولات با برند پایش الکترونیک و ساخت ایران می‌باشند.\n*تمامی قطعات دارای یک سال ضمانت و پنج سال خدمات پس از فروش می‌باشند.\n*هزینه ایاب و ذهاب، اقامت و خروج از کشور تکنسین‌های نصب به عهده کارفرمای محترم می‌باشد.\n*هزینه حمل کالا، جرثقیل و بتن‌ریزی و سیم‌کشی در فضای آزاد و نیز تغییرات تابلو برق به عهده کارفرمای محترم می‌باشد.\n*مقادیر کابل محاسبه‌شده تقریبی است و بنا به شرایط نصب توسط کارشناسان فنی تغییر خواهد کرد.';
 function insFor(v){v=String(v);return (v==='8'||v==='15')?{insSel:v,insX:''}:{insSel:'x',insX:v}}
 function defRows(){var o={};['host','p1','opa','ntc','ahs','outs','patrol','disp','junc','siren','box5070'].forEach(function(k){o[k]={qty:1}});return o}
-function fresh(){var c=CBY.tay;return {cust:'tay',rate:2700000,pct:c.pct,mpct:c.mpct,insSel:insFor(c.ins).insSel,insX:insFor(c.ins).insX,vat:0,rows:defRows(),
+function fresh(){var c=CBY.tay;return {cust:'tay',rate:2700000,pct:c.pct,mpct:c.mpct,insSel:insFor(c.ins).insSel,insX:insFor(c.ins).insX,vat:c.vat||0,rows:defRows(),
   noAuto:true,inv:{no:newNo(),date:jalaliToday(),buyer:'',proj:'',attn:'',comp:'',grp:'',hon:'جناب آقای',phone:'',tel:'',prov:'',city:'',addr:'',country:'',farm:'',halls:'',dim:'',hg:null,gap:'',wallh:'',axh:'',pay:'',valid:'۲۴ ساعت',validTxt:'',sales:'09936095952-09936095953',notes:DEFNOTES}}}
 var S=fresh();
 try{var raw=localStorage.getItem(KEY);if(raw){var j=JSON.parse(raw);if(j&&j.rows&&j.inv){S=Object.assign(fresh(),j);var f0=fresh().inv;S.inv=Object.assign(f0,j.inv);Object.keys(S.inv).forEach(function(k){if(!(k in fresh().inv))delete S.inv[k]})}}}catch(e){}
@@ -3981,7 +3981,7 @@ function refresh(full){if(sync()||full)renderRows();else paint();renderPicker()}
 
 /* ---------- events ---------- */
 function isCustName(s){s=(s||'').trim();return CUST.some(function(c){return c.name===s})}
-function setCustomer(id){var c=CBY[id],old=S.cust;S.cust=c.id;S.pct=c.pct;S.mpct=c.mpct;var zi=insFor(c.ins);S.insSel=zi.insSel;S.insX=zi.insX;Object.keys(S.rows).forEach(function(k){delete S.rows[k].disc});
+function setCustomer(id){var c=CBY[id],old=S.cust;S.cust=c.id;S.pct=c.pct;S.mpct=c.mpct;S.vat=c.vat||0;var zi=insFor(c.ins);S.insSel=zi.insSel;S.insX=zi.insX;Object.keys(S.rows).forEach(function(k){delete S.rows[k].disc});
   if(!S.inv.buyer||isCustName(S.inv.buyer))S.inv.buyer=c.id==='none'?'':c.name;
   renderSettings();renderRows()}
 $('cust').addEventListener('change',function(){setCustomer(this.value)});
@@ -4018,7 +4018,7 @@ function fxCalc(){var f=S.fx=S.fx||{},i=f.in=f.in||{};if(i.base===undefined){
 function fxPanel(){var f=S.fx=S.fx||{};fxCalc();var i=f.in||{};
   return '<div class="fxbox"><div><label>مبلغ اولیه متعلقات هر لودسل (ریال)</label><input class="num" inputmode="numeric" data-fx="base" value="'+esc(i.base?fmt(num(i.base)):'')+'"></div><div><label>درصد افزایش قیمت</label><input class="num" inputmode="decimal" data-fx="pct" value="'+esc(i.pct==null?'':i.pct)+'"></div>'
   +'<div class="fxs" data-fxs>مبلغ اولیه شامل لوله فلکسی و بست هر لودسل است؛ فی نهایی = مبلغ اولیه × (۱ + درصد). این مبلغ داخل فی «متعلقات جهت توزین» جمع می‌شود و جدا در فاکتور نمی‌آید.</div></div>'}
-function doNewInv(clr){var old=S.inv,keep={rate:S.rate,vat:S.vat,fx:S.fx};S=fresh();S.rate=clr?0:keep.rate;S.vat=0;if(keep.fx)S.fx=keep.fx;['valid','validTxt','sales','pay','notes','pm','stg'].forEach(function(k){S.inv[k]=old[k]});
+function doNewInv(clr){var old=S.inv,keep={rate:S.rate,vat:S.vat,fx:S.fx};S=fresh();S.rate=clr?0:keep.rate;if(keep.fx)S.fx=keep.fx;['valid','validTxt','sales','pay','notes','pm','stg'].forEach(function(k){S.inv[k]=old[k]});
   S.noAuto=true;S.cabOff={};setCustomer('none');updateNo();renderSettings();sync();renderRows();renderPicker();save()}
 NOIDS.forEach(function(k){var e=$('np_'+k);if(e)e.addEventListener('input',noCompose)});$('i_no').addEventListener('input',function(){try{noFill()}catch(e){}});
 $('nextInv').addEventListener('click',function(){if(!(S.regNo&&S.regNo===S.inv.no&&S.regSig===pfSig())){toast('این پیش‌فاکتور هنوز ثبت نشده؛ اول «ذخیره در پوشه مشتری» را بزن و بعد شماره‌ی بعدی بگیر');return}S.regNo=null;S.regSig=null;S.noAuto=true;updateNo();save();toast('شماره‌ی فاکتور بعدی: '+S.inv.no)});
@@ -4221,7 +4221,7 @@ function propLoad(src){function one(u){return new Promise(function(res,rej){var 
   return p.catch(function(){throw new Error('pdflib')})}
 
 /* دانلود قالب پروپوزال: تکه‌تکه (۳۰۰ کیلوبایتی) با تلاش دوباره و ادامه از محل قطع؛ بعد از موفقیت در حافظهٔ گوشی می‌ماند */
-var TPL_CACHE='payesh-v11-60-211',TPL_URL0='proposal-template.pdf';
+var TPL_CACHE='payesh-v11-60-212',TPL_URL0='proposal-template.pdf';
 async function tplGet(stp,P,en){
   var TPL_URL=en==='en'?'proposal-template-en.pdf':en==='ar'?'proposal-template-ar.pdf':TPL_URL0,TK=en==='en'?'__tplE':en==='ar'?'__tplA':'__tpl';stp=stp||function(){};P=P||function(n){return n};
   try{if(window.caches){var h=await caches.match(TPL_URL);if(h&&h.ok){var b0=await h.arrayBuffer();if(b0.byteLength>100000)return b0}}}catch(e){}
