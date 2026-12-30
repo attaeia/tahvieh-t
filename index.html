@@ -1785,6 +1785,44 @@ html[data-skin=glass] #qsSheet button:active,html[data-skin=glass] #qsSheet butt
 
   <div class="sum" id="vsum" aria-live="polite"></div>
   <div style="margin-top:10px"><button type="button" id="vPdf" class="vbtn">دریافت PDF نتیجه‌ی تهویه</button></div>
+  <details class="card" id="engCard" style="margin-top:12px">
+    <summary>پیشنهاد مهندسی چندصفحه‌ای برای مشتری (PDF)</summary>
+    <p class="hint" style="margin-top:10px">یک فایل کامل مثل «پیشنهاد مهندسی تجهیزات و تأسیسات»: جلد، مشخصات پروژه، محاسبات هر سالن (هوای تازه، دو گزینه اینلت، هواکش، پد)، نقشه‌ی پلان و مقطع، کنترل‌های پیش از سفارش، جدول جامع و منابع. ابعاد سالن اول از همین صفحه برداشته می‌شود؛ برای سالن‌های بیشتر پایین اضافه کن.</p>
+    <div class="fields">
+      <div class="field wide"><label for="e_cust">مالک و کارفرما</label><input type="text" id="e_cust" autocomplete="off"></div>
+      <div class="field"><label for="e_prov">استان</label><input type="text" id="e_prov" autocomplete="off"></div>
+      <div class="field"><label for="e_city">شهرستان</label><input type="text" id="e_city" autocomplete="off"></div>
+      <div class="field wide"><label for="e_addr">روستا / نشانی</label><input type="text" id="e_addr" autocomplete="off"></div>
+      <div class="field"><label for="e_adv">کارشناس و مشاور</label><input type="text" id="e_adv" autocomplete="off" placeholder="تیام عطایی"></div>
+      <div class="field"><label for="e_code">کد پروژه / ویرایش</label><input type="text" id="e_code" autocomplete="off" placeholder="مثلاً F051007 / P01" dir="ltr"></div>
+    </div>
+    <h3 class="pfh" style="margin-top:12px">سالن‌ها (طول، عرض، ارتفاع دیوار، ارتفاع آکس — متر)</h3>
+    <div id="eHalls"></div>
+    <div class="regrow"><button type="button" class="vbtn" id="eAddH" style="background:transparent;color:var(--accent);border:1px solid var(--accent)">+ سالن</button></div>
+    <h3 class="pfh" style="margin-top:12px">داده‌های تجهیزات (قابل ویرایش)</h3>
+    <div class="fields">
+      <div class="field"><label for="e_fan0">دبی هر هواکش در فشار صفر (m³/h)</label><input type="text" id="e_fan0" inputmode="decimal" value="45000"></div>
+      <div class="field"><label for="e_ia">دبی اینلت الف در ۲۰ Pa (m³/h)</label><input type="text" id="e_ia" inputmode="decimal" value="2727.27"></div>
+      <div class="field"><label for="e_ib">دبی اینلت ب در ۲۰ Pa (m³/h)</label><input type="text" id="e_ib" inputmode="decimal" value="4050"></div>
+      <div class="field"><label for="e_ibd">ابعاد اینلت ب (cm) عرض × ارتفاع</label><input type="text" id="e_ibd" value="90 × 34.5" dir="ltr"></div>
+      <div class="field"><label for="e_pv">سرعت طراحی روی پد (m/s)</label><input type="text" id="e_pv" inputmode="decimal" value="2.5"></div>
+      <div class="field"><label for="e_sh">سطح آزاد شاتر هر هواکش (m²) — اختیاری</label><input type="text" id="e_sh" inputmode="decimal" placeholder="از سازنده"></div>
+    </div>
+    <p class="hint">دبی فن و اینلت‌ها مقدار مرجع پروژه است، نه منحنی تست‌شده در فشار کاری. ۱۵٪ کاهش ظرفیت فقط یک بررسی حساسیت است.</p>
+    <details style="margin-top:8px"><summary>شناسنامه‌ی اقلیمی (اختیاری؛ اگر خالی باشد صفحه‌اش نمی‌آید)</summary>
+      <div class="fields" style="margin-top:8px">
+        <div class="field wide"><label for="e_st">ایستگاه هواشناسی</label><input type="text" id="e_st" autocomplete="off"></div>
+        <div class="field"><label for="e_el">ارتفاع از سطح دریا (m)</label><input type="text" id="e_el" inputmode="decimal"></div>
+        <div class="field"><label for="e_tm">میانگین سالانه دما (°C)</label><input type="text" id="e_tm" inputmode="decimal"></div>
+        <div class="field"><label for="e_tx">بیشینه ثبت‌شده (°C)</label><input type="text" id="e_tx" inputmode="decimal"></div>
+        <div class="field"><label for="e_tn">کمینه ثبت‌شده (°C)</label><input type="text" id="e_tn" inputmode="decimal"></div>
+        <div class="field"><label for="e_rn">بارش سالانه (mm)</label><input type="text" id="e_rn" inputmode="decimal"></div>
+        <div class="field"><label for="e_rh">رطوبت نسبی میانگین (٪)</label><input type="text" id="e_rh" inputmode="decimal"></div>
+      </div>
+    </details>
+    <div style="margin-top:12px"><button type="button" id="ePdf" class="vbtn">دریافت پیشنهاد مهندسی (PDF)</button> <span class="regMsg" id="eMsg" aria-live="polite"></span></div>
+  </details>
+
   <div class="calcSave" data-ck="vent"><b>ذخیره در پرونده‌ی مشتری</b><select class="cs-sel" aria-label="مشتری"></select><input class="cs-new" placeholder="نام مشتری تازه" hidden><div class="cs-b"><button type="button" class="vbtn" data-cs="save">ذخیره در پرونده</button></div><small class="cs-m" role="status"></small></div>
 
   <div class="layout">
@@ -2217,7 +2255,7 @@ html[data-skin=glass] #qsSheet button:active,html[data-skin=glass] #qsSheet butt
 
   </div>
 
-  <footer id="credit" dir="ltr" style="text-align:center;margin-top:24px;padding:10px 0 90px;font-size:12px;color:var(--muted);opacity:.85">Designed &amp; developed by <b>Tiam Ataie</b> · v11.60.212</footer>
+  <footer id="credit" dir="ltr" style="text-align:center;margin-top:24px;padding:10px 0 90px;font-size:12px;color:var(--muted);opacity:.85">Designed &amp; developed by <b>Tiam Ataie</b> · v11.61.0</footer>
 </div>
 
 
@@ -4221,7 +4259,7 @@ function propLoad(src){function one(u){return new Promise(function(res,rej){var 
   return p.catch(function(){throw new Error('pdflib')})}
 
 /* دانلود قالب پروپوزال: تکه‌تکه (۳۰۰ کیلوبایتی) با تلاش دوباره و ادامه از محل قطع؛ بعد از موفقیت در حافظهٔ گوشی می‌ماند */
-var TPL_CACHE='payesh-v11-60-212',TPL_URL0='proposal-template.pdf';
+var TPL_CACHE='payesh-v11-61-0',TPL_URL0='proposal-template.pdf';
 async function tplGet(stp,P,en){
   var TPL_URL=en==='en'?'proposal-template-en.pdf':en==='ar'?'proposal-template-ar.pdf':TPL_URL0,TK=en==='en'?'__tplE':en==='ar'?'__tplA':'__tpl';stp=stp||function(){};P=P||function(n){return n};
   try{if(window.caches){var h=await caches.match(TPL_URL);if(h&&h.ok){var b0=await h.arrayBuffer();if(b0.byteLength>100000)return b0}}}catch(e){}
@@ -5539,6 +5577,260 @@ window.__proforma={groups:function(){return GROUPS.map(function(g){return {id:g.
     P.nowBusy(btn,false);
   });
 })();
+
+/* ---------- پیشنهاد مهندسی چندصفحه‌ای (تهویه) ---------- */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var NAVY='#354c9b',ORG='#e8832a',KEY='pay-eng-v1';
+  var FAD='۰۱۲۳۴۵۶۷۸۹',ARD='٠١٢٣٤٥٦٧٨٩';
+  function parse(t){var s=String(t==null?'':t).replace(/[۰-۹]/g,function(c){return FAD.indexOf(c)}).replace(/[٠-٩]/g,function(c){return ARD.indexOf(c)}).replace(/[٬,\s]/g,'').replace(/[٫\/]/g,'.');var v=parseFloat(s);return isFinite(v)?v:NaN}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function nf(x,d){if(!isFinite(x))return '—';d=d||0;return x.toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d})}
+  function ld(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}
+  var ST=ld(),halls=ST.halls&&ST.halls.length?ST.halls:[{L:'',W:'',hw:'',hr:''}];
+  function sv(){try{var o={halls:halls,f:{}};['e_cust','e_prov','e_city','e_addr','e_adv','e_code','e_fan0','e_ia','e_ib','e_ibd','e_pv','e_sh','e_st','e_el','e_tm','e_tx','e_tn','e_rn','e_rh'].forEach(function(k){o.f[k]=$(k).value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+  function jDate(){try{var p=new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return o.year+'/'+o.month+'/'+o.day}catch(e){return ''}}
+  function drawHalls(){
+    var h='';
+    halls.forEach(function(x,i){
+      h+='<div class="fields" data-h="'+i+'" style="margin-bottom:6px;align-items:end"><div class="field wide"><label>سالن '+(i+1)+(i===0?' (خالی = از ابعاد صفحه)':'')+'</label></div>'
+       +['L:طول','W:عرض','hw:دیوار','hr:آکس'].map(function(s){var k=s.split(':');return '<div class="field"><label>'+k[1]+'</label><input type="text" inputmode="decimal" data-k="'+k[0]+'" value="'+esc(x[k[0]])+'"></div>'}).join('')
+       +(i>0?'<div class="field"><button type="button" class="vbtn" data-del="'+i+'" style="background:transparent;color:var(--accent)">حذف</button></div>':'')+'</div>';
+    });
+    $('eHalls').innerHTML=h;
+  }
+  function init(){
+    var f=ST.f||{};Object.keys(f).forEach(function(k){var e=$(k);if(e&&f[k]!=null&&f[k]!=='')e.value=f[k]});
+    drawHalls();
+    $('eHalls').addEventListener('input',function(e){var r=e.target.closest('[data-h]');if(!r||!e.target.dataset.k)return;halls[+r.dataset.h][e.target.dataset.k]=e.target.value;sv()});
+    $('eHalls').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(!b)return;halls.splice(+b.dataset.del,1);drawHalls();sv()});
+    $('eAddH').addEventListener('click',function(){if(halls.length>=4){$('eMsg').textContent='حداکثر ۴ سالن.';return}halls.push({L:'',W:'',hw:'',hr:''});drawHalls();sv()});
+    $('engCard').addEventListener('input',function(e){if(e.target.id)sv()});
+    $('ePdf').addEventListener('click',function(){gen($('ePdf'))});
+  }
+
+  /* ---------- موتور محاسبات ---------- */
+  function readG(){
+    var g={dens:parse($('dens').value),wt:parse($('wt').value),dia:parse($('dia').value)||140,der:isFinite(parse($('der').value))?parse($('der').value):15,
+      fan0:parse($('e_fan0').value)||45000,ia:parse($('e_ia').value)||2727.27,ib:parse($('e_ib').value)||4050,pv:parse($('e_pv').value)||2.5,sh:parse($('e_sh').value),
+      iaw:parse($('iw').value)||30,iah:parse($('ih').value)||60,res:parse($('lyRes').value),mA:15,pH:1.5,pT:100,pMod:0.6};
+    if(!isFinite(g.res))g.res=10;
+    var m=String($('e_ibd').value||'').replace(/[×x*]/gi,' ').trim().split(/\s+/).map(parse);
+    g.ibw=m[0]||90;g.ibh=m[1]||34.5;
+    return g;
+  }
+  function readHalls(){
+    var out=[];
+    halls.forEach(function(x,i){
+      var L=parse(x.L),W=parse(x.W),hw=parse(x.hw),hr=parse(x.hr);
+      if(i===0){if(!isFinite(L))L=parse($('len').value);if(!isFinite(W))W=parse($('wid').value);if(!isFinite(hw))hw=parse($('hw').value);if(!isFinite(hr))hr=parse($('hr').value)}
+      if(L>0&&W>0&&hw>0&&hr>0)out.push({n:out.length+1,L:L,W:W,hw:hw,hr:hr});
+    });
+    return out;
+  }
+  function inletOpt(h,g,q,wcm){
+    var raw=h.QA/q,wm=raw*(1+g.mA/100),n=Math.ceil(wm-1e-9);if(n%2)n++;
+    var per=n/2,use=h.L-g.res,x0=1.5,xl=use-1.5,pitch=per>1?(xl-x0)/(per-1):0,ax=[];
+    for(var i=0;i<per;i++)ax.push(per>1?x0+pitch*i:use/2);
+    return {q:q,raw:raw,wm:wm,n:n,per:per,margin:n*q/h.QA-1,need:h.QA/n,pitch:pitch,ax:ax,use:use,w:wcm/100};
+  }
+  function engine(h,g){
+    h.hav=(h.hw+h.hr)/2;h.area=h.L*h.W;h.birds=Math.round(h.area*g.dens);h.mass=h.birds*g.wt;h.kgm2=g.dens*g.wt;
+    h.vol=h.area*h.hav;h.sec=h.W*h.hav;
+    h.QA=h.mass*0.06*60;h.QB=h.vol/2*60;
+    h.inA=inletOpt(h,g,g.ia,g.iaw);h.inB=inletOpt(h,g,g.ib,g.ibw);
+    var eff=g.fan0*(1-g.der/100);h.eff=eff;h.tun=[2.5,3].map(function(v){
+      var Q=h.sec*v*3600,nf2=Math.ceil(Q/eff-1e-9),pa=Q/(3600*g.pv),pl=pa/g.pH/2,pm=Math.ceil(pl/g.pMod-1e-9)*g.pMod;
+      return {v:v,Q:Q,nf:nf2,inst:nf2*eff,qf:Q/nf2,padA:pa,padL:pl,padM:pm,padV:Q/3600/(pm*2*g.pH),shV:isFinite(g.sh)&&g.sh>0?(Q/nf2)/3600/g.sh:NaN,
+        fanZero:Q/(nf2*g.fan0)};
+    });
+    h.heat=Math.max(1,Math.round(h.vol/1000));
+    return h;
+  }
+
+  function rlm(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[],t;while(t=w.nextNode())L.push(t);L.forEach(function(x){if(/[\u0600-\u06FF]/.test(x.nodeValue)&&!x.parentNode.closest('svg'))x.nodeValue='\u200F'+x.nodeValue.replace(/[\(\[]?[A-Za-z][A-Za-z0-9\u00B2\u00B3\/\u00B7\.\-_]*[\)\]]?/g,function(m){return '\u202A'+m+'\u202C'})+'\u200F'})}
+  /* ---------- نقشه‌ها (SVG) ---------- */
+  function planSvg(h,o,g,label){
+    var W=700,pad=28,sc=(W-2*pad)/h.L,hh=Math.max(46,h.W*sc),H=hh+2*pad+22;
+    var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" style="direction:ltr;display:block"><g font-family="B Nazanin,Nazanin,Noto Naskh Arabic,sans-serif" font-size="11">';
+    var x0=pad,y0=pad+8;
+    s+='<rect x="'+x0+'" y="'+y0+'" width="'+(h.L*sc)+'" height="'+hh+'" fill="#fff" stroke="#000" stroke-width="1.6"/>';
+    s+='<rect x="'+(x0+(h.L-g.res)*sc)+'" y="'+y0+'" width="'+(g.res*sc)+'" height="'+hh+'" fill="#fde9d9" stroke="none"/>';
+    var t3=h.tun[1],padLen=Math.min(t3.padM,h.L*0.4);
+    s+='<rect x="'+x0+'" y="'+(y0-6)+'" width="'+(padLen*sc)+'" height="6" fill="#4fae7b"/><rect x="'+x0+'" y="'+(y0+hh)+'" width="'+(padLen*sc)+'" height="6" fill="#4fae7b"/>';
+    o.ax.forEach(function(a){var x=x0+(Math.min(a+0,h.L-g.res))*sc;s+='<rect x="'+(x-1.6)+'" y="'+(y0-4)+'" width="3.2" height="4" fill="'+NAVY+'"/><rect x="'+(x-1.6)+'" y="'+(y0+hh)+'" width="3.2" height="4" fill="'+NAVY+'"/>'});
+    var nf2=t3.nf,fw=Math.min(14,(hh-6)/Math.max(1,Math.ceil(nf2/2)));
+    for(var i=0;i<Math.min(nf2,14);i++){var rowN=Math.ceil(Math.min(nf2,14)/2),r=i%rowN,c=Math.floor(i/rowN);s+='<rect x="'+(x0+h.L*sc+2+c*7)+'" y="'+(y0+3+r*((hh-6)/rowN))+'" width="5" height="'+Math.max(3,(hh-6)/rowN-2)+'" fill="#d9534f"/>'}
+    s+='<text x="'+x0+'" y="'+(y0+hh+22)+'" fill="#444">طول '+nf(h.L,1)+' m — ورودی هوا و پد در سمت چپ، دیوار هواکش‌ها سمت راست</text>';
+    s+='<text x="'+(x0+(h.L-g.res/2)*sc)+'" y="'+(y0+hh/2+3)+'" text-anchor="middle" fill="#a65">'+nf(g.res,0)+' m بدون اینلت</text>';
+    s+='<text x="'+(x0+4)+'" y="'+(y0-12)+'" fill="#2a7a52">پد</text><text x="'+(x0+h.L*sc)+'" y="'+(y0-12)+'" fill="#b33" text-anchor="end">هواکش‌ها</text>';
+    s+='<text x="'+(x0+h.L*sc+30)+'" y="'+(y0+hh/2)+'" fill="#444">'+nf(h.W,1)+' m</text></g></svg>';
+    return s;
+  }
+  function sectionSvg(h){
+    var W=420,sc=(W-60)/h.W,Hh=Math.max(h.hr,h.hw)*sc,x0=30,yb=Hh+24;
+    var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+(yb+30)+'" width="'+W+'" height="'+(yb+30)+'" style="direction:ltr;display:block;margin:0 auto"><g font-family="B Nazanin,Nazanin,Noto Naskh Arabic,sans-serif" font-size="11">';
+    s+='<polygon points="'+x0+','+yb+' '+x0+','+(yb-h.hw*sc)+' '+(x0+h.W*sc/2)+','+(yb-h.hr*sc)+' '+(x0+h.W*sc)+','+(yb-h.hw*sc)+' '+(x0+h.W*sc)+','+yb+'" fill="#f4f6fb" stroke="#000" stroke-width="1.6"/>';
+    s+='<line x1="'+x0+'" y1="'+yb+'" x2="'+(x0+h.W*sc)+'" y2="'+yb+'" stroke="#000" stroke-width="2"/>';
+    s+='<text x="'+(x0+h.W*sc/2)+'" y="'+(yb+14)+'" text-anchor="middle" fill="#444">عرض '+nf(h.W,2)+' m</text>';
+    s+='<text x="'+(x0-4)+'" y="'+(yb-h.hw*sc/2)+'" text-anchor="end" fill="#444">'+nf(h.hw,2)+'</text>';
+    s+='<text x="'+(x0+h.W*sc/2)+'" y="'+(yb-h.hr*sc-4)+'" text-anchor="middle" fill="#444">آکس '+nf(h.hr,2)+' m</text>';
+    s+='<text x="'+(x0+h.W*sc/2)+'" y="'+(yb-h.hav*sc)+'" text-anchor="middle" fill="'+NAVY+'">ارتفاع متوسط '+nf(h.hav,2)+' m</text>';
+    s+='<line x1="'+x0+'" y1="'+(yb-h.hav*sc)+'" x2="'+(x0+h.W*sc)+'" y2="'+(yb-h.hav*sc)+'" stroke="'+NAVY+'" stroke-dasharray="4 3"/></g></svg>';
+    return s;
+  }
+
+  /* ---------- صفحه‌ها ---------- */
+  var CSS='.ep{width:794px;height:1122px;box-sizing:border-box;background:#fff;color:#111;font-family:"B Nazanin","BNazanin","Nazanin","Noto Naskh Arabic",serif;direction:rtl;position:relative;overflow:hidden;font-size:14px;line-height:1.55}'
+  +'.ep *{box-sizing:border-box}.ep .hd{display:flex;align-items:center;gap:12px;padding:16px 26px 10px;border-bottom:3px solid '+NAVY+'}.ep .hd img{width:46px}.ep .hd .t{flex:1}.ep .hd .t b{font-size:22px;color:'+NAVY+';display:block}.ep .hd .t span{font-size:12px;color:#666}.ep .hd .cd{font-size:13px;color:'+NAVY+';font-weight:700;direction:ltr}'
+  +'.ep .bd{padding:14px 26px}.ep .ft{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:8px 26px;font-size:11.5px;color:#555;border-top:1px solid #ccc}'
+  +'.ep h3{font-size:16px;color:'+NAVY+';margin:12px 0 6px;border-right:4px solid '+ORG+';padding-right:8px}'
+  +'.ep table{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0}.ep th{background:'+NAVY+';color:#fff;padding:5px 6px;font-weight:700;border:1px solid '+NAVY+'}.ep td{padding:4px 6px;border:1px solid #c9cfdf;text-align:center}.ep tr:nth-child(even) td{background:#f4f6fb}.ep td.l{text-align:right;font-weight:700}'
+  +'.ep .kp{display:flex;gap:8px;margin:6px 0}.ep .kp div{flex:1;background:#eef2f9;border:1px solid #cfd7ea;border-radius:6px;text-align:center;padding:8px 4px}.ep .kp b{display:block;font-size:22px;color:'+NAVY+';direction:ltr}.ep .kp span{font-size:11.5px;color:#555}'
+  +'.ep .nt{background:#fdf1e6;border-right:4px solid '+ORG+';padding:7px 10px;font-size:12.5px;margin:8px 0}.ep .wr{background:#fdeaea;border-right:4px solid #c0392b;padding:7px 10px;font-size:12.5px;margin:6px 0}.ep .ok{background:#eaf6ee;border-right:4px solid #2e8b57;padding:7px 10px;font-size:12.5px;margin:6px 0}'
+  +'.ep .fm{direction:ltr;text-align:left;font-size:12px;color:#444;background:#f6f7fa;border:1px dashed #c9cfdf;padding:4px 8px;margin:3px 0}.ep .cv{background:'+NAVY+';color:#fff;position:absolute;left:0;right:0;bottom:0;padding:34px 40px 40px}';
+  function pg(code,title,sub,body,ctx){
+    return '<div class="ep"><div class="hd"><img src="'+ctx.logo+'" alt=""><div class="t"><b>'+esc(title)+'</b><span>'+esc(sub||'')+'</span></div><div class="cd">'+esc(code)+'</div></div><div class="bd">'+body+'</div><div class="ft"><span>'+esc(ctx.doc)+'  /  '+ctx.date+'</span><span>طراحی و محاسبات اولیه توسط پایش الکترونیک — برآورد اولیه؛ مبنای سفارش یا اجرا نیست</span></div></div>';
+  }
+  function tbl(head,rows,lc){
+    return '<table><tr>'+head.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i===0&&lc!==false?' class="l"':'')+'>'+(c==null?'':c)+'</td>'}).join('')+'</tr>'}).join('')+'</table>';
+  }
+  function kp(a){return '<div class="kp">'+a.map(function(x){return '<div><span>'+esc(x[0])+'</span><b>'+x[1]+'</b><span>'+esc(x[2]||'')+'</span></div>'}).join('')+'</div>'}
+
+  function build(H,g,F){
+    var ctx={logo:window.__pp.LOGO,doc:F.code,date:F.date},pages=[],two=H.length>1;
+    var tot={n:H.length,area:0,birds:0,mass:0};H.forEach(function(h){tot.area+=h.area;tot.birds+=h.birds;tot.mass+=h.mass});
+    /* جلد */
+    pages.push('<div class="ep" style="background:linear-gradient(160deg,#f4f6fb 0%,#fff 55%)"><div class="hd"><img src="'+ctx.logo+'" alt=""><div class="t"><b>پایش الکترونیک</b><span>اتوماسیون مرغداری و گلخانه</span></div><div class="cd">'+esc(F.code)+'</div></div>'
+     +'<div class="bd" style="padding:70px 40px"><div style="font-size:15px;color:#666">'+F.date+'</div><div style="font-size:34px;font-weight:700;color:'+NAVY+';margin:14px 0 8px;line-height:1.4">پیشنهاد مهندسی تجهیزات و تأسیسات مرغداری گوشتی</div>'
+     +'<div style="font-size:17px;margin-top:20px">'+(two?nf(H.length)+' سالن پرورش مرغ گوشتی':'سالن پرورش مرغ گوشتی')+(F.city?' در '+esc(F.city):'')+'</div>'
+     +(F.cust?'<div style="font-size:17px;margin-top:8px">مالک و کارفرما: <b>'+esc(F.cust)+'</b></div>':'')
+     +((F.prov||F.addr)?'<div style="font-size:14px;color:#555;margin-top:8px">'+esc([F.prov?'استان '+F.prov:'',F.city?'شهرستان '+F.city:'',F.addr].filter(Boolean).join('، '))+'</div>':'')
+     +'<div style="font-size:15px;margin-top:22px">کارشناس و مشاور: <b>'+esc(F.adv)+'</b></div></div>'
+     +'<div class="cv"><div style="background:#ffd9a8;color:#6b3b00;display:inline-block;padding:6px 14px;border-radius:5px;font-weight:700;margin-bottom:14px">برآورد اولیه؛ مبنای سفارش یا اجرا نیست.</div><div style="font-size:14px">طراحی و محاسبات اولیه توسط پایش الکترونیک</div><div style="font-size:12px;opacity:.85;direction:ltr;margin-top:4px">Preliminary Engineering Design by Payesh Electronic</div></div></div>');
+    /* PR-01 */
+    var rows=H.map(function(h){return ['سالن '+h.n,nf(h.L,1)+' × '+nf(h.W,1),nf(h.hw,2)+' / '+nf(h.hr,2),nf(h.hav,2),nf(h.area),nf(h.birds),nf(h.mass)]});
+    pages.push(pg('PR-01','مشخصات پروژه و مبنای تصمیم‌گیری','مطالعه اولیه تجهیزات برای '+(two?nf(H.length)+' سالن مستقل':'یک سالن'),
+      kp([['تعداد سالن‌ها',nf(tot.n),'واحد'],['مساحت کل',nf(tot.area),'مترمربع'],['ظرفیت محاسباتی',nf(tot.birds),'قطعه'],['وزن زنده نهایی',nf(tot.mass),'کیلوگرم']])
+      +'<h3>شناسنامه سفارش</h3>'+tbl(['مشخصه','اطلاعات ثبت‌شده'],[['مالک و کارفرما',esc(F.cust||'—')],['موقعیت',esc([F.prov,F.city].filter(Boolean).join('، ')||'—')],['نشانی',esc(F.addr||'—')],['شناسه و ویرایش',esc(F.code)],['تاریخ تهیه',F.date],['نوع بهره‌برداری','پرورش تجاری مرغ گوشتی']])
+      +'<h3>ورودی‌های طراحی</h3>'+tbl(['سالن','طول × عرض (m)','دیوار / آکس (m)','ارتفاع متوسط (m)','مساحت (m²)','ظرفیت (قطعه)','وزن زنده (kg)'],rows)
+      +'<div class="fm">تراکم '+nf(g.dens,1)+' قطعه در مترمربع · وزن نهایی '+nf(g.wt,2)+' kg · تراکم توده زنده '+nf(g.dens*g.wt,1)+' kg/m² · ارتفاع متوسط = (دیوار + آکس) ÷ ۲</div>'
+      +'<div class="nt">ورودی‌ها همان ارقام ثبت‌شده در این پیشنهاد است. ابعاد دقیق، ستون‌ها، درها و محورها پیش از سفارش باید در محل برداشت و تأیید شود.</div>',ctx));
+    /* اقلیم */
+    if(F.cl){var c=F.cl;pages.push(pg('CL-01','شناسنامه اقلیمی و هواشناسی منطقه پروژه',[F.prov,F.city].filter(Boolean).join('، '),
+      tbl(['شاخص','مقدار'],[['ایستگاه هواشناسی',esc(c.st||'—')],['ارتفاع از سطح دریا',c.el?nf(c.el)+' m':'—'],['میانگین سالانه دما',isFinite(c.tm)?nf(c.tm,1)+' °C':'—'],['بیشینه ثبت‌شده',isFinite(c.tx)?nf(c.tx,1)+' °C':'—'],['کمینه ثبت‌شده',isFinite(c.tn)?nf(c.tn,1)+' °C':'—'],['بارش سالانه',isFinite(c.rn)?nf(c.rn,1)+' mm':'—'],['رطوبت نسبی میانگین',isFinite(c.rh)?nf(c.rh,0)+' ٪':'—']])
+      +'<div class="nt">این آمار اقلیم منطقه را برای بررسی اولیه نشان می‌دهد. مختصات و ارتفاع مزرعه و فاصله آن تا ایستگاه تأیید نشده است. رکوردهای تاریخی به‌تنهایی دمای طرح تأسیسات را تعیین نمی‌کنند.</div>',ctx))}
+    /* مقایسه */
+    if(two){
+      var cmp=[['ابعاد داخلی (m)'],['مساحت کف (m²)'],['ظرفیت (قطعه)'],['سطح مقطع عبور هوا (m²)'],['دبی انتقالی روش الف (m³/h)'],['دبی تونلی در ۲٫۵ و ۳ m/s (m³/h)'],['تعداد هواکش در ۲٫۵ / ۳'],['اینلت گزینه الف / ب'],['طول پد هر طرف در ۳ m/s (m)'],['جت‌هیتر (مرجع حجمی)']];
+      H.forEach(function(h){cmp[0].push(nf(h.L,1)+' × '+nf(h.W,1));cmp[1].push(nf(h.area));cmp[2].push(nf(h.birds));cmp[3].push(nf(h.sec,2));cmp[4].push(nf(h.QA));cmp[5].push(nf(h.tun[0].Q)+' / '+nf(h.tun[1].Q));cmp[6].push(h.tun[0].nf+' / '+h.tun[1].nf);cmp[7].push(h.inA.n+' / '+h.inB.n);cmp[8].push(nf(h.tun[1].padM,1));cmp[9].push(h.heat)});
+      pages.push(pg('PR-02','مقایسه سالن‌ها','مقادیر اصلی هر سالن مستقل محاسبه شده است. تعداد تجهیزات گزینه‌های جایگزین با هم جمع نمی‌شود.',tbl(['شاخص'].concat(H.map(function(h){return 'سالن '+h.n})),cmp)
+        +'<div class="nt">گزینه‌های اینلت الف و ب جایگزین یکدیگرند؛ فقط یکی از آن‌ها انتخاب می‌شود.</div>',ctx));
+    }
+    /* به‌ازای هر سالن */
+    H.forEach(function(h){
+      var tg='H'+(h.n<10?'0':'')+h.n,sub='سالن شماره '+nf(h.n);
+      var t25=h.tun[0],t3=h.tun[1];
+      pages.push(pg('CAL-01 / '+tg,'ظرفیت گله و نیاز هوای تازه',sub+' — '+nf(h.L,1)+' × '+nf(h.W,1)+' متر',
+        kp([['مساحت کف',nf(h.area),'مترمربع'],['ظرفیت محاسباتی',nf(h.birds),'قطعه'],['وزن زنده نهایی',nf(h.mass),'کیلوگرم'],['حجم هندسی',nf(h.vol),'مترمکعب']])
+        +'<h3>هندسه و بار زیستی</h3>'+tbl(['شاخص','رابطه','نتیجه'],[['مساحت کف','طول × عرض',nf(h.L,1)+' × '+nf(h.W,1)+' = '+nf(h.area)+' m²'],['تعداد پرنده','مساحت × تراکم',nf(h.area)+' × '+nf(g.dens,1)+' = '+nf(h.birds)],['وزن زنده نهایی','تعداد × وزن',nf(h.birds)+' × '+nf(g.wt,2)+' = '+nf(h.mass)+' kg'],['تراکم توده زنده','تراکم × وزن',nf(h.kgm2,1)+' kg/m²'],['ارتفاع متوسط','(دیوار + آکس) ÷ ۲',nf(h.hav,2)+' m'],['سطح مقطع عبور هوا','عرض × ارتفاع متوسط',nf(h.W,1)+' × '+nf(h.hav,2)+' = '+nf(h.sec,2)+' m²'],['حجم هوای سالن','مساحت × ارتفاع متوسط',nf(h.vol,1)+' m³']])
+        +'<h3>تهویه انتقالی — دو روش</h3>'+tbl(['روش','رابطه','دبی (m³/h)'],[['الف — معیار وزن زنده پایش (اصلی)','تعداد × وزن × ۰٫۰۶ × ۶۰',nf(h.QA)],['ب — کنترل تعویض هوا در ۲ دقیقه','حجم ÷ ۲ × ۶۰',nf(h.QB)]])
+        +'<div class="fm">Q_A = '+nf(h.birds)+' × '+nf(g.wt,2)+' × 0.06 × 60 = '+nf(h.QA)+' m³/h ; Q_B = '+nf(h.vol,1)+' / 2 × 60 = '+nf(h.QB)+' m³/h</div>'
+        +'<div class="nt">روش الف معیار اولیه دبی انتقالی است و روش ب فقط کنترل تقریبی است؛ این دو معادل هم نیستند. اختلاف دو روش: '+nf(h.QA-h.QB)+' m³/h ('+nf((h.QA/h.QB-1)*100,0)+'٪ بیشتر در روش الف). نرخ ۰٫۰۶ m³/min برای هر kg وزن زنده مبنای محاسبات پایش است.</div>'
+        +(h.kgm2>=40?'<div class="wr">تراکم توده زنده '+nf(h.kgm2,1)+' kg/m² است. مناسب‌بودن آن برای رفاه پرنده، اقلیم و بهره‌برداری باید جداگانه تأیید شود.</div>':''),ctx));
+      var io=function(o,nm,dim){return '<h3>'+nm+' — '+dim+'</h3>'+tbl(['شاخص','مقدار'],[['دبی مرجع هر اینلت در ۲۰ Pa',nf(o.q,0)+' m³/h'],['تعداد نظری از Q_A',nf(o.raw,2)],['پس از ۱۵٪ حاشیه (یک‌بار)',nf(o.wm,2)],['تعداد نهایی (گرد به بالا، زوج)','<b>'+o.n+'</b> ('+o.per+' در هر دیوار)'],['دبی لازم هر اینلت',nf(o.need,0)+' m³/h'],['ظرفیت نصب‌شده نسبت به نیاز',nf(o.margin*100,1)+'٪ حاشیه'],['فاصله محورها در هر دیوار',nf(o.pitch,3)+' m']])};
+      var axTbl=function(o,nm){var cells=o.ax.map(function(a,i){return '<td>'+(i+1)+'<br><b>'+nf(a,2)+'</b></td>'});var rowsA=[],pr=14;for(var i=0;i<cells.length;i+=pr)rowsA.push('<tr>'+cells.slice(i,i+pr).join('')+'</tr>');return '<h3>محورهای نصب '+nm+' (متر از ابتدای سالن)</h3><table style="font-size:11px">'+rowsA.join('')+'</table>'};
+      pages.push(pg('CAL-02 / '+tg,'محاسبات دو گزینه مستقل اینلت',sub+' — انتخاب فقط یکی از دو گزینه',
+        io(h.inA,'گزینه الف',nf(g.iaw,0)+' × '+nf(g.iah,0)+' cm')+io(h.inB,'گزینه ب',nf(g.ibw,0)+' × '+nf(g.ibh,1)+' cm')
+        +'<div class="nt">دبی هر دو اینلت مقدار مرجع پروژه است (گزینه الف از مقیاس‌کردن مدل کاتالوگی، نه ظرفیت اندازه‌گیری‌شده پایش) و در شرایط واقعی تأیید نشده است. گزینه‌ها با هم جمع نمی‌شوند. آخرین '+nf(g.res,0)+' m نزدیک هواکش‌ها بدون اینلت جانبی است.</div>',ctx));
+      pages.push(pg('CAL-03 / '+tg,'انتخاب اولیه هواکش، پد و شاتر',sub+' — هواکش '+nf(g.dia,0)+' cm',
+        kp([['هدف در ۲٫۵ m/s',nf(t25.Q),'m³/h'],['هواکش در ۲٫۵',t25.nf,'دستگاه'],['هدف در ۳ m/s',nf(t3.Q),'m³/h'],['هواکش در ۳',t3.nf,'دستگاه']])
+        +'<h3>تعداد هواکش (ظرفیت مؤثر = '+nf(g.fan0)+' × (۱ − '+nf(g.der,0)+'٪) = '+nf(h.eff)+' m³/h)</h3>'
+        +tbl(['سرعت هدف (m/s)','دبی هدف (m³/h)','هواکش لازم','دبی نصب‌شده (m³/h)','حاشیه نسبت به هدف'],[t25,t3].map(function(t){return [nf(t.v,1),nf(t.Q),'<b>'+t.nf+'</b>',nf(t.inst),nf((t.inst/t.Q-1)*100,1)+'٪']}))
+        +'<div class="fm">Q = سطح مقطع × سرعت × 3600 = '+nf(h.sec,2)+' × v × 3600</div>'
+        +'<div class="wr">دبی '+nf(g.fan0)+' m³/h هر هواکش در فشار صفر است، نه در فشار کاری. ۱۵٪ کاهش فقط بررسی حساسیت اولیه است. تعداد نهایی را باید از منحنی تست‌شده هواکش در فشار واقعی سیستم (پد، شاتر، افت‌ها، تسمه و فرسودگی) به‌دست آورد. تضمین نمی‌شود که این تعداد به دبی هدف برسد.</div>'
+        +'<h3>کولینگ پد (ضخامت '+nf(g.pT/10,0)+' cm، ارتفاع فعال '+nf(g.pH,2)+' m، سرعت طراحی '+nf(g.pv,2)+' m/s)</h3>'
+        +tbl(['سرعت تونلی','سطح فعال لازم (m²)','طول پد هر طرف (m)','طول با مدول '+nf(g.pMod,1)+' m','سرعت واقعی روی پد (m/s)'],[t25,t3].map(function(t){return [nf(t.v,1)+' m/s',nf(t.padA,2),nf(t.padL,2),'<b>'+nf(t.padM,1)+'</b>',nf(t.padV,2)]}))
+        +'<div class="fm">A_pad = Q / (3600 × '+nf(g.pv,2)+') ; طول هر طرف = A_pad / '+nf(g.pH,2)+' / 2</div>'
+        +(isFinite(t3.shV)?'<div class="ok">سرعت هوا روی سطح آزاد شاتر در سرعت ۳ m/s: '+nf(t3.shV,2)+' m/s (به‌ازای '+nf(g.sh,2)+' m² سطح آزاد هر هواکش).</div>':'<div class="nt">سطح آزاد شاتر و افت فشار آن هنوز از سازنده دریافت نشده است؛ پس از دریافت، سرعت عبور هوا از شاتر محاسبه می‌شود.</div>')
+        +'<div class="nt">یک پد پیوسته در هر طرف پیشنهاد می‌شود. پد باید با دبی طراحی تنظیم شود، نه با ظرفیت فرضی همه هواکش‌های نصب‌شده؛ در صورت نصب هواکش اضافه، تعداد هواکش‌های هم‌زمان باید کنترل شود. بازده اشباع، افت فشار، دبی آب و قطره‌پران باید با داده سازنده بررسی شود.</div>',ctx));
+      pages.push(pg('A / '+tg,'پلان عمومی و مقطع سالن',sub+' — طرح مفهومی بدون مقیاس دقیق',
+        '<h3>پلان — گزینه الف ('+h.inA.n+' اینلت)</h3>'+planSvg(h,h.inA,g)+'<h3>پلان — گزینه ب ('+h.inB.n+' اینلت)</h3>'+planSvg(h,h.inB,g)
+        +'<h3>مقطع عرضی</h3>'+sectionSvg(h)
+        +'<div class="nt">نقشه‌ها مفهومی‌اند و از روی اعداد همین پیشنهاد رسم شده‌اند. موقعیت هواکش‌ها، مسیر هوا و محل دقیق نصب پس از برداشت محل و تأیید فاصله دو طرف، عمق، ترازها و ابعاد درها نهایی می‌شود.</div>',ctx));
+      pages.push(pg('A-I / '+tg,'جدول محورهای نصب اینلت',sub+' — فاصله از ابتدای سالن در هر دو دیوار یکسان است',
+        axTbl(h.inA,'گزینه الف ('+h.inA.per+' عدد در هر دیوار)')+axTbl(h.inB,'گزینه ب ('+h.inB.per+' عدد در هر دیوار)')
+        +'<div class="nt">اولین مرکز اینلت ۱٫۵ m از ابتدای سالن و آخرین ۱٫۵ m قبل از ناحیه بدون اینلت در نظر گرفته شده و بقیه به‌طور مساوی پخش شده‌اند.</div>',ctx));
+    });
+    /* QC */
+    var q=[];
+    H.forEach(function(h){
+      if(h.kgm2>=40)q.push(['سالن '+h.n,'تراکم توده زنده '+nf(h.kgm2,1)+' kg/m²','بررسی مستقل رفاه، اقلیم و بهره‌برداری']);
+      [['الف',h.inA],['ب',h.inB]].forEach(function(p){if(p[1].pitch<p[1].w+0.2)q.push(['سالن '+h.n,'فاصله محور اینلت '+p[0]+' ('+nf(p[1].pitch,2)+' m) کمتر از عرض اینلت است','کاهش تعداد یا تغییر مدل اینلت']);});
+      h.tun.forEach(function(t){if(t.padV>g.pv+0.01)q.push(['سالن '+h.n,'سرعت واقعی روی پد در '+nf(t.v,1)+' m/s برابر '+nf(t.padV,2)+' است','کنترل طول پد']);});
+      var rowCap=2*Math.floor((h.W-0.6)/1.6);if(h.tun[1].nf>rowCap)q.push(['سالن '+h.n,'تعداد هواکش ('+h.tun[1].nf+') از ظرفیت دو ردیف دیوار انتهایی (تقریباً '+rowCap+') بیشتر است','بخشی از هواکش‌ها جانبی شود؛ جانمایی تأیید شود']);
+    });
+    pages.push(pg('QC-01','کنترل‌های لازم پیش از سفارش و نصب','نتیجه کنترل هندسه و موارد نیازمند تأیید',
+      (q.length?tbl(['سالن','موضوع کنترل','اقدام'],q):'<div class="ok">در کنترل‌های خودکار این پیشنهاد مورد هشداری دیده نشد. کنترل‌های محلی هنوز لازم است.</div>')
+      +'<h3>موارد لازم پیش از سفارش</h3>'+tbl(['موضوع','اقدام'],[['منحنی تست‌شده هواکش','دبی در فشار کاری واقعی دریافت و تعداد هواکش بازبینی شود'],['دبی اینلت و فشار کاری','تأیید سازنده یا آزمون؛ مقدار مرجع قطعی نیست'],['شاتر','سطح آزاد، افت فشار و سرعت عبور هوا'],['پد','بازده، افت فشار، دبی آب و قطره‌پران'],['ابعاد محل','فاصله دو طرف، عمق، ترازها و ابعاد درها در محل برداشت شود'],['مختصات و ارتفاع مزرعه','تأیید و تطبیق با ایستگاه هواشناسی'],['تراکم توده زنده','بررسی رفاه، اقلیم و بهره‌برداری']])
+      +'<div class="nt">این سند پیشنهاد اولیه است و جایگزین طراحی تفصیلی و تأیید مهندس مسئول نمی‌شود.</div>',ctx));
+    /* جدول جامع */
+    var S=[['مساحت کف (m²)',function(h){return nf(h.area)},tot.area],['ظرفیت (قطعه)',function(h){return nf(h.birds)},tot.birds],['وزن زنده نهایی (kg)',function(h){return nf(h.mass)},tot.mass],['تراکم توده زنده (kg/m²)',function(h){return nf(h.kgm2,1)},null],['ارتفاع متوسط (m)',function(h){return nf(h.hav,2)},null],['سطح مقطع (m²)',function(h){return nf(h.sec,2)},null],['حجم سالن (m³)',function(h){return nf(h.vol)},null],['دبی انتقالی الف (m³/h)',function(h){return nf(h.QA)},null],['دبی انتقالی ب (m³/h)',function(h){return nf(h.QB)},null],['اینلت الف (عدد)',function(h){return h.inA.n},null],['اینلت ب (عدد)',function(h){return h.inB.n},null],['دبی تونلی ۲٫۵ (m³/h)',function(h){return nf(h.tun[0].Q)},null],['هواکش ۲٫۵ (عدد)',function(h){return h.tun[0].nf},'s0'],['دبی تونلی ۳ (m³/h)',function(h){return nf(h.tun[1].Q)},null],['هواکش ۳ (عدد)',function(h){return h.tun[1].nf},'s1'],['پد هر طرف در ۳ m/s (m)',function(h){return nf(h.tun[1].padM,1)},null],['جت‌هیتر مرجع (عدد)',function(h){return h.heat},'sh']];
+    var sr=S.map(function(r){var c=[r[0]].concat(H.map(function(h){return r[1](h)}));if(two){var t=r[2];if(typeof t==='number')c.push(nf(t));else if(t==='s0')c.push(H.reduce(function(a,h){return a+h.tun[0].nf},0));else if(t==='s1')c.push(H.reduce(function(a,h){return a+h.tun[1].nf},0));else if(t==='sh')c.push(H.reduce(function(a,h){return a+h.heat},0));else c.push('—')}return c});
+    pages.push(pg('S / TOTAL','جدول جامع مشخصات فنی و تجهیزات','Final Project Engineering Specifications & Equipment Summary',tbl(['شاخص'].concat(H.map(function(h){return 'سالن '+h.n})).concat(two?['کل پروژه']:[]),sr)
+      +'<div class="nt">جمع گزینه‌های جایگزین (اینلت الف و ب) معنا ندارد و در ستون کل نیامده است. تعداد هواکش کل برای هر سرعت تونلی جداگانه جمع شده است.</div>',ctx));
+    /* منابع */
+    pages.push(pg('REF-03','منابع فنی و فرض‌های محاسباتی','مراجع و محدودیت‌ها',tbl(['منبع','کاربرد و محدودیت'],[
+      ['Cobb Broiler Management Guide — ventilation','مبنای تهویه حداقلی بر وزن زنده؛ تطبیق دقیق با ویرایش جاری راهنما لازم است'],
+      ['Wu et al. (2009), Applied Thermal Engineering — DOI 10.1016/j.applthermaleng.2008.05.016','پد تبخیری؛ سرعت ۲٫۵ m/s یک پایه طراحی پایش است و بیشینه عمومی بازده اشباع نیست'],
+      ['Tejero-González & Franco-Salas (2021), Renew. Sustain. Energy Rev. — DOI 10.1016/j.rser.2021.111632','مرور پد تبخیری؛ محدودیت‌ها هنگام انتخاب نهایی بررسی شود'],
+      ['Tulderhof 4 Seasons 4S-3000','دبی اینلت الف از مقیاس‌کردن هندسی مدل مرجع به‌دست آمده و ظرفیت اندازه‌گیری‌شده پایش نیست'],
+      ['داده پروژه (پایش الکترونیک)','دبی هواکش در فشار صفر و دبی اینلت ب؛ تأییدنشده در فشار کاری']])
+      +'<h3>فرض‌ها</h3><div class="fm" style="direction:rtl;text-align:right">دبی انتقالی = تعداد × وزن × ۰٫۰۶ × ۶۰ · دبی تونلی = سطح مقطع × سرعت × ۳۶۰۰ · مساحت پد = دبی ÷ (۳۶۰۰ × سرعت پد) · ظرفیت مؤثر هواکش = دبی صفر × (۱ − کاهش) · تعداد اینلت = ⌈Q_A ÷ دبی × ۱٫۱۵⌉ و زوج</div>'
+      +'<div class="nt">مقادیر «تأییدشده»، «فرض پروژه»، «داده سازنده» و «انتخاب اولیه» باید در مرحله سفارش از هم جدا شوند. تعدادی که اینجا آمده تضمین عملکرد در دبی هدف نیست.</div>',ctx));
+    return pages;
+  }
+
+  /* ---------- PDF ---------- */
+  function loadLib(){
+    function one(u){return new Promise(function(res,rej){var sc=document.createElement('script'),tm=setTimeout(function(){rej(new Error('x'))},12000);sc.src=u;sc.onload=function(){clearTimeout(tm);window.PDFLib?res():rej(new Error('x'))};sc.onerror=function(){clearTimeout(tm);rej(new Error('x'))};document.head.appendChild(sc)})}
+    if(window.PDFLib)return Promise.resolve();
+    var L=['pdf-lib.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'],p=Promise.reject();
+    L.forEach(function(u){p=p.catch(function(){return window.PDFLib?0:one(u)})});return p;
+  }
+  async function gen(btn){
+    var P=window.__pp,msg=$('eMsg');
+    var g=readG(),H=readHalls();
+    if(!(g.dens>0)||!(g.wt>0)){msg.textContent='تراکم و وزن نهایی را بالا وارد کن.';return}
+    if(!H.length){msg.textContent='ابعاد سالن را کامل وارد کن (طول، عرض، دیوار، آکس).';return}
+    msg.textContent='';P.nowBusy(btn,true);
+    try{
+      H.forEach(function(h){engine(h,g)});
+      var F={cust:$('e_cust').value.trim(),prov:$('e_prov').value.trim(),city:$('e_city').value.trim(),addr:$('e_addr').value.trim(),adv:$('e_adv').value.trim()||'تیام عطایی',code:$('e_code').value.trim()||('PE / '+jDate().replace(/\//g,'')),date:jDate()};
+      if($('e_st').value.trim()||$('e_tm').value.trim()||$('e_tx').value.trim())F.cl={st:$('e_st').value.trim(),el:parse($('e_el').value),tm:parse($('e_tm').value),tx:parse($('e_tx').value),tn:parse($('e_tn').value),rn:parse($('e_rn').value),rh:parse($('e_rh').value)};
+      await P.fontsReady();await loadLib();
+      var pages=build(H,g,F),host=$('printHost'),sy=window.scrollY;window.scrollTo(0,0);
+      var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+      var doc=await PDFLib.PDFDocument.create(),OPT={margin:0,image:{type:'jpeg',quality:.94},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:794,scrollX:0,scrollY:0,x:0,y:0,onclone:function(d){var a=d.getElementById('app');if(a)a.style.display='none';d.documentElement.style.overflow='hidden';d.body.style.margin='0';d.body.style.padding='0'}},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}};
+      for(var i=0;i<pages.length;i++){
+        P.toast('ساخت صفحه '+(i+1)+' از '+pages.length+'…');
+        host.innerHTML=pages[i];var el=host.firstChild;P.faTree(el);rlm(el);
+        try{await Promise.all(Array.prototype.map.call(el.querySelectorAll('img'),function(m){return m.decode?m.decode():0}))}catch(e){}
+        var wk=html2pdf().set(OPT).from(el);await wk.toCanvas();var cv=await wk.get('canvas');
+        var url=cv.toDataURL('image/jpeg',.93),b64=url.split(',')[1],bin=atob(b64),u8=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);
+        var im=await doc.embedJpg(u8),pgE=doc.addPage([595.28,841.89]);pgE.drawImage(im,{x:0,y:0,width:595.28,height:841.89});
+      }
+      host.innerHTML='';window.scrollTo(0,sy);st.remove();
+      var bytes=await doc.save(),blob=new Blob([bytes],{type:'application/pdf'});
+      var nm='پیشنهاد مهندسی '+(F.cust?F.cust+' ':'')+H.length+' سالن پایش الکترونیک.pdf';
+      var r=await P.saveFile(blob,nm.replace(/[\\\/:*?"<>|]+/g,' '));if(r==='saved')P.toast('پیشنهاد مهندسی آماده شد ('+pages.length+' صفحه)');
+    }catch(e){msg.textContent='ساخت PDF انجام نشد. دوباره امتحان کن.';try{console.error(e)}catch(_){}}
+    P.nowBusy(btn,false);
+  }
+  window.__engProposal={engine:engine,build:build,readG:readG,readHalls:readHalls,gen:gen};
+  init();
+})();
+
 
 (function(){
   var $=function(i){return document.getElementById(i)};
